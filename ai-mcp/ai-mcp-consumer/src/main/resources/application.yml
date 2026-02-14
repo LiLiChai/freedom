@@ -1,0 +1,56 @@
+server:
+  port: 2602
+
+spring:
+  application:
+    name: ai-mcp-consumer
+  config:
+    import:
+      - "optional:nacos:prompt-config.json"
+  nacos:
+    username: ${NACOS_USERNAME_ENV:nacos}
+    password: ${NACOS_PASSWORD_ENV:nacos}
+  ai:
+    dashscope:
+      api-key: sk-b96a01c1abe14546aab193adfaf3723b
+      base-url: https://dashscope.aliyuncs.com/compatible-mode
+      chat:
+        options:
+          model: qwen-plus-latest
+          enable-thinking: true
+    mcp:
+      client:
+        enabled: true
+        name: my-mcp-client
+        version: 1.0.0
+        request-timeout: 30s
+        type: ASYNC  # or ASYNC for reactive applications
+
+    alibaba:
+      mcp:
+        nacos:
+          namespace: public
+          server-addr: ${NACOS_ADDRESS_ENV:127.0.0.1:8848}
+          username: ${NACOS_USERNAME_ENV:nacos}
+          password: ${NACOS_PASSWORD_ENV:nacos}
+#          register:
+#            enabled: true   # 是否开启服务注册
+          client:
+            enabled: true
+            sse:
+              connections:
+                server1:
+                  service-name: ai-mcp-provider
+                  version: 1.0.1
+#                server2:
+#                  service-name: nacos-mcp-server-gateway
+#                  version: 1.0.0
+    nacos:
+      prompt:
+        template:
+          enabled: true
+
+# 调试日志
+logging:
+  level:
+    root: info
