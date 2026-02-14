@@ -11,6 +11,7 @@
     <url>http://maven.apache.org</url>
     <modules>
         <module>ai-mcp</module>
+        <module>ai-a2a</module>
     </modules>
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
