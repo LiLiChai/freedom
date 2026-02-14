@@ -12,7 +12,7 @@ spring:
     password: ${NACOS_PASSWORD_ENV:nacos}
   ai:
     dashscope:
-      api-key: sk-b96a01c1abe14546aab193adfaf3723b
+      api-key: sk-b96a01c1abe14546aab193adfaf372
       base-url: https://dashscope.aliyuncs.com/compatible-mode
       chat:
         options:
